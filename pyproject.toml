@@ -1,0 +1,24 @@
+[project]
+name = "strut-playground"
+version = "0.1.0"
+description = "Run OpenSees examples side by side with Strut"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "strut-fea>=0.1.2",
+    "openseespy==3.8.0.0",
+    "openseespylinux==3.8.0.0",
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "pypdf>=7.3.0",
+]
+
+[dependency-groups]
+dev = ["ruff"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.ruff]
+extend-exclude = ["examples"]

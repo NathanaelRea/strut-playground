@@ -1,0 +1,10 @@
+/runs/
+/.venv/
+/.ruff_cache/
+__pycache__/
+*.pyc
+/examples/tcl/*/A10000.tcl
+/examples/tcl/*/ARL360.at2
+/examples/py/*/elCentro.at2
+/examples/tcl/*/BM68elc.acc
+/mvp/
