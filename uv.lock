@@ -182,10 +182,10 @@ wheels = [
 
 [[package]]
 name = "strut-fea"
-version = "0.1.2"
+version = "0.1.3"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/a0/3aeaf61934a7f152862586936e990d1a31a647e693501e4a011d6382e6b4/strut_fea-0.1.2-py3-none-manylinux_2_35_x86_64.whl", hash = "sha256:08b3e3438146d1ebd354c585abfe8061d4e96ce70b433ce18527c1a029eea190", size = 16187834, upload-time = "2026-12-07T18:13:06.266Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/f0/cdcbb152357be089c47ea0b6eff511ad595da533efeb9118c01b82cd0b14/strut_fea-0.1.3-py3-none-manylinux_2_35_x86_64.whl", hash = "sha256:755ff6a533a1653f5be0d241bec73e4515d8a74b350ebfce4065d83195d5f8f7", size = 16936179, upload-time = "2026-12-10T07:07:11.929Z" },
 ]
 
 [[package]]
@@ -215,7 +215,7 @@ requires-dist = [
     { name = "openseespylinux", specifier = "==3.8.0.0" },
     { name = "pandas" },
     { name = "pypdf", specifier = ">=7.3.0" },
-    { name = "strut-fea", specifier = ">=0.1.2" },
+    { name = "strut-fea", specifier = ">=0.1.3" },
 ]
 
 [package.metadata.requires-dev]

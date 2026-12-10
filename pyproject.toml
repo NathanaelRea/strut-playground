@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Run OpenSees examples side by side with Strut"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "strut-fea>=0.1.2",
+    "strut-fea>=0.1.3",
     "openseespy==3.8.0.0",
     "openseespylinux==3.8.0.0",
     "numpy",
