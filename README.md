@@ -2,7 +2,7 @@
 
 [Strut](https://github.com/NathanaelRea/Strut) is a new finite element engine that runs OpenSees Tcl scripts unchanged and works as a drop-in replacement for OpenSeesPy. This folder lets you run OpenSees wiki examples on both engines, side by side, and see how the results and run times compare.
 
-- Every example runs on OpenSees 3.8.0 and on the latest Strut (0.1.2 or newer).
+- Every example runs on OpenSees 3.8.0 and on the latest Strut (0.1.3 or newer).
 - Each recorder file is compared number by number.
 - OpenSees and Strut results are plotted on top of each other.
 
@@ -182,28 +182,27 @@ Here is what `run_all.py --repeat 3` printed on a 16-core desktop (AMD Ryzen 7 9
 
 | example | result | OpenSees s | Strut s | speedup | worst rel err |
 |---|---|---|---|---|---|
-| tcl/3d-frame-pushover/run_pushover.tcl | 10/11 files match | 7.871 | 2.071 | 3.8x | 5.3e-03 |
-| tcl/cantilever-earthquake/Ex1a.Canti2D.EQ.modif.tcl | 4/4 files match | 0.024 | 0.045 | 0.5x | 3.9e-06 |
-| tcl/elastic-frame/ElasticFrame.tcl | 2/2 files match | 0.006 | 0.035 | 0.2x | 3.1e-06 |
-| tcl/moment-curvature/MomentCurvature.tcl | 1/1 files match | 0.007 | 0.034 | 0.2x | 1.0e-06 |
-| tcl/nonlinear-cantilever/Ex2b.Canti2D.InelasticSection.EQ.tcl | 9/9 files match | 0.014 | 0.041 | 0.3x | 2.5e-08 |
-| tcl/nonlinear-cantilever/Ex2b.Canti2D.InelasticSection.Push.tcl | 9/9 files match | 0.007 | 0.032 | 0.2x | 3.1e-06 |
-| tcl/rc-earthquake/RCFrameEarthquake.tcl | 4/4 files match | 0.136 | 0.157 | 0.9x | 9.9e-07 |
-| tcl/rc-gravity/RCFrameGravity.tcl | ran (no recorders) | 0.006 | 0.031 | 0.2x | - |
-| tcl/rc-pushover/RCFramePushover.tcl | 2/2 files match | 0.042 | 0.046 | 0.9x | 3.3e-06 |
-| tcl/truss/Truss.tcl | 3/3 files match | 0.006 | 0.032 | 0.2x | 1.1e-06 |
-| tcl/two-story-eigen/EigenAnal_twoStoreyFrame1.tcl | 3/3 files match | 0.006 | 0.032 | 0.2x | 1.5e-14 |
-| py/rc-earthquake/RCFrameEarthquake.py | 3/3 files match | 0.527 | 0.334 | 1.6x | 0.0e+00 |
-| py/rc-gravity/RCFrameGravity.py | 1/1 files match | 0.152 | 0.033 | 4.6x | 6.0e-18 |
-| py/rc-pushover/RCFramePushOver.py | 1/1 files match | 0.778 | 0.132 | 5.9x | 0.0e+00 |
-| py/truss/ElasticTruss.py | 2/2 files match | 0.322 | 0.213 | 1.5x | 0.0e+00 |
+| tcl/3d-frame-pushover/run_pushover.tcl | 11/11 files match | 7.968 | 1.028 | 7.7x | 5.4e-06 |
+| tcl/cantilever-earthquake/Ex1a.Canti2D.EQ.modif.tcl | 4/4 files match | 0.024 | 0.043 | 0.5x | 3.9e-06 |
+| tcl/elastic-frame/ElasticFrame.tcl | 2/2 files match | 0.006 | 0.034 | 0.2x | 3.1e-06 |
+| tcl/moment-curvature/MomentCurvature.tcl | 1/1 files match | 0.006 | 0.031 | 0.2x | 1.0e-06 |
+| tcl/nonlinear-cantilever/Ex2b.Canti2D.InelasticSection.EQ.tcl | 9/9 files match | 0.014 | 0.039 | 0.4x | 2.5e-08 |
+| tcl/nonlinear-cantilever/Ex2b.Canti2D.InelasticSection.Push.tcl | 9/9 files match | 0.007 | 0.031 | 0.2x | 3.1e-06 |
+| tcl/rc-earthquake/RCFrameEarthquake.tcl | 4/4 files match | 0.140 | 0.151 | 0.9x | 9.9e-07 |
+| tcl/rc-gravity/RCFrameGravity.tcl | ran (no recorders) | 0.007 | 0.031 | 0.2x | - |
+| tcl/rc-pushover/RCFramePushover.tcl | 2/2 files match | 0.044 | 0.044 | 1.0x | 3.3e-06 |
+| tcl/truss/Truss.tcl | 3/3 files match | 0.006 | 0.030 | 0.2x | 1.1e-06 |
+| tcl/two-story-eigen/EigenAnal_twoStoreyFrame1.tcl | 3/3 files match | 0.006 | 0.031 | 0.2x | 1.5e-14 |
+| py/rc-earthquake/RCFrameEarthquake.py | 3/3 files match | 0.537 | 0.323 | 1.7x | 0.0e+00 |
+| py/rc-gravity/RCFrameGravity.py | 1/1 files match | 0.149 | 0.033 | 4.5x | 6.0e-18 |
+| py/rc-pushover/RCFramePushOver.py | 1/1 files match | 0.793 | 0.140 | 5.7x | 0.0e+00 |
+| py/truss/ElasticTruss.py | 2/2 files match | 0.326 | 0.222 | 1.5x | 0.0e+00 |
 
 How to read this table:
 
 - **The Tcl wiki examples are tiny.** OpenSees finishes them in about 10 ms, and Strut spends about 30 ms just starting up, so Strut is "slower" on them. The 3D frame pushover is the first example big enough for the solver time to matter. Strut's gains grow with model size; see the benchmarks in the [Strut README](https://github.com/NathanaelRea/Strut#readme).
 - **The OpenSeesPy times include starting Python and importing the module,** which takes a few tenths of a second for either engine.
 - **Eigen examples:** some mode shapes come out with the opposite sign in Strut. A mode shape is only defined up to its sign, so `compare.py` compares eigen recorder files one mode (row) at a time, flipping Strut's mode when it points the other way, and notes how many it flipped. The signs between nodes within a mode are still compared, so a wrong shape still fails.
-- **3D frame, 10/11:** the file that differs is `ForceEle1sec1.out`, the section forces at the pinned base of the first column. The base bending moment there is 0.006 kip-in in OpenSees and 0.4 in Strut, against a peak of 12,000 kip-in in the same element. Both engines put it near zero, and the exact number depends on the convergence test tolerance, not on the model. Every other response, including roof displacement, drift, base reactions and fiber stress-strain, agrees to 1e-4 of the peak or better.
 
 Timing tips:
 
@@ -322,15 +321,14 @@ print(
 
 Run it with `uv run python your_script.py`. Column 0 is the `-time` column, so column 1 is the roof displacement in both files.
 
-## Known differences in Strut 0.1.2
+## Known differences in Strut 0.1.3
 
-Strut 0.1.2 fixed every bug the playground found in 0.1.1. These differences are left:
+Strut 0.1.3 fixed the 3D frame's base moment, the last recorder file that didn't match. These differences are left:
 
 - **Eigenvector signs.** Some mode shapes come out with the opposite sign: mode 1 in `two-story-eigen`, modes 2 to 5 in `elastic-frame`. Either sign is a valid mode shape, and `compare.py` compares them up to sign (see above), but a plain diff of the files or your own plots will show them flipped.
-- **3D frame base moment.** See the 3D frame note above.
 - **Strut accepts some syntax that OpenSees 3.8.0 rejects,** such as the inline `-accel "Series -dt ..."`. A script can run in Strut and fail in OpenSees, which is why the comparison is worth running.
 - **Strut writes recorders at full precision** (`0.16666666666666666`), where OpenSees writes 6 significant digits (`0.166667`). That rounding is why errors around `1e-6` are normal.
-- **Strut adds three files about its own run** to the output folder: `analysis_time_us.txt`, `phase_times_us.json` and `run_progress.json`. `compare.py` ignores them. `phase_times_us.json` breaks Strut's time down into parsing, assembly, solving and output.
+- **Staged runs add three files about Strut's own run** to the output folder: `analysis_time_us.txt`, `phase_times_us.json` and `run_progress.json`. Since 0.1.3, `strut script.tcl` runs the script live, the way OpenSees does, and writes none of them; only `strut --input-tcl script.tcl` (staged) does. `compare.py` ignores them either way. `phase_times_us.json` breaks Strut's time down into parsing, assembly, solving and output.
 
 [`strut-bugs/`](strut-bugs/README.md) has the details, written as a handoff for fixing them in Strut. The playground still handles the 0.1.1 differences (no `-time` column, renamed files), so it also works if you pin an older Strut.
 

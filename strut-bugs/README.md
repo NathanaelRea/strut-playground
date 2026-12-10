@@ -1,10 +1,10 @@
 # Strut vs OpenSees: open differences
 
-These are the differences between Strut and OpenSees 3.8.0 still left after running the OpenSees wiki examples in [strut-playground](../README.md) on `strut-fea` 0.1.2. Hand this file to an agent working in the Strut repo. Follow the Strut repo's `AGENTS.md`: match OpenSees exactly, even where its behaviour looks like a bug, and inspect `docs/agent-reference/OpenSees/` before implementing anything.
+These are the differences between Strut and OpenSees 3.8.0 still left after running the OpenSees wiki examples in [strut-playground](../README.md) on `strut-fea` 0.1.3. Hand this file to an agent working in the Strut repo. Follow the Strut repo's `AGENTS.md`: match OpenSees exactly, even where its behaviour looks like a bug, and inspect `docs/agent-reference/OpenSees/` before implementing anything.
 
-Strut 0.1.2 fixed everything the playground found in 0.1.1: the Aggregator that never yielded, two crashes, the eigen recorder, the missing `-time` columns, renamed recorder files, Tcl file output in live mode, `nodeReaction` after a reaction recorder, recorders for missing elements, and scripts with no analysis.
+Strut 0.1.2 fixed everything the playground found in 0.1.1: the Aggregator that never yielded, two crashes, the eigen recorder, the missing `-time` columns, renamed recorder files, Tcl file output in live mode, `nodeReaction` after a reaction recorder, recorders for missing elements, and scripts with no analysis. Strut 0.1.3 fixed the base section moment in the 3D frame pushover (formerly Q4), and runs positional Tcl scripts live, so they no longer write the extra files in Q3.
 
-What's left is one difference in mode shapes and four policy questions. Ask the maintainer before changing behaviour for any of the questions.
+What's left is one difference in mode shapes and three policy questions. Ask the maintainer before changing behaviour for any of the questions.
 
 ## 1. Eigenvector signs differ from OpenSees
 
@@ -29,11 +29,11 @@ OpenSees takes whatever sign its eigen solver returns (ARPACK through `SRC/syste
 `09-legacy-syntax-accepted.tcl` in this folder uses `pattern UniformExcitation 2 1 -accel "Series -dt 0.01 -filePath accel.txt -factor 1.0"`.
 
 - **OpenSees 3.8.0:** rejects it with `expected integer but got "-dt"`.
-- **Strut 0.1.2:** accepts it and runs, in both staged and live mode.
+- **Strut 0.1.3:** accepts it and runs, in both staged and live mode.
 
 Strut also accepts a 3D `section fiberSec` without `-GJ`, which OpenSees 3.8.0 rejects. The parity harness rewrites both forms before either engine sees them (`scripts/direct_tcl_dialects.py`), so the tests don't notice. A user, though, can have a script that runs in Strut and fails in OpenSees. Should Strut reject these too?
 
-Run the repro with `check.sh`, which runs a script on OpenSees, Strut staged and Strut `--interactive-tcl`, and prints each one's exit code, output and files:
+Run the repro with `check.sh`, which runs a script on OpenSees, Strut staged (`--input-tcl`) and Strut live (the default), and prints each one's exit code, output and files:
 
 ```bash
 P=~/repos/strut-playground/strut-bugs
@@ -46,14 +46,10 @@ OpenSees writes recorder values with 6 significant digits by default (`int preci
 
 ### Q3. Files Strut adds to the output folder
 
-Staged runs write `analysis_time_us.txt`, `phase_times_us.json` and `run_progress.json` into the user's output folder. Live runs don't, and OpenSees writes nothing extra. Should these move behind a flag or into a subfolder?
-
-### Q4. Base section moment under Lagrange constraints
-
-`examples/tcl/3d-frame-pushover/run_pushover.tcl` (wiki Example 8: rigid diaphragms, `constraints Lagrange`, base pinned with `fixY 0.0 1 1 1 0 1 0`) matches in 10 of 11 files. The exception is `Data/ForceEle1sec1.out`, the section forces at the pinned base of column 1. The base moment there is 0.0055 in OpenSees and 0.43 in Strut, against a peak element moment of 12,194. Both are near zero, and the value depends on the convergence test tolerance. Strut's parity notes for this case say the torque is sensitive to the DOF numberer (`tests/validation/opensees_example_ex8_genericframe3d_analyze_static_push/direct_tcl_case.json`). Probably low priority.
+Staged runs (`strut --input-tcl script.tcl`) write `analysis_time_us.txt`, `phase_times_us.json` and `run_progress.json` into the user's output folder. Live runs, which since 0.1.3 include plain `strut script.tcl`, don't, and OpenSees writes nothing extra. Should staged runs move these behind a flag or into a subfolder?
 
 ## What matches
 
-On 0.1.2, every other recorder file in every playground example agrees with OpenSees to within 1e-4 of the file's peak value, most to the 6 digits OpenSees prints. That covers the four OpenSeesPy examples, and the Tcl truss, moment-curvature, elastic cantilever under ground motion, RC frame gravity, pushover and earthquake, Example 2b (pushover and earthquake), and the 3D frame pushover.
+On 0.1.3, every other recorder file in every playground example agrees with OpenSees to within 1e-4 of the file's peak value, most to the 6 digits OpenSees prints. That covers the four OpenSeesPy examples, and the Tcl truss, moment-curvature, elastic cantilever under ground motion, RC frame gravity, pushover and earthquake, Example 2b (pushover and earthquake), and all 11 files of the 3D frame pushover.
 
 Run `uv run run_all.py` in the playground to see the full picture after a change. It writes `runs/report.pdf`, with OpenSees and Strut overlay plots for every recorder file.
